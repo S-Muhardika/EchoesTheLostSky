@@ -4,3 +4,4 @@
 - AGP 8.7.2, Kotlin 2.1.20, Gradle 8.9, JDK 17 (tanpa wrapper; disiapkan oleh CI)
 - Proyek Android utama = root ACS (modul app/); folder android/ dihapus. Versi toolchain mengikuti ACS (AGP 8.13.0, Kotlin 2.1.0, Gradle 9.0.0, compile 36, target 34), menggantikan baris versi di atas
 - Aset: sumber SVG di game/art/build.py; sheet grid 192px + manifest.json (bukan atlas JSON) karena semua frame seukuran
+- Desain pemain (rambut gelap, jubah merah, pedang panjang) mengikuti MOVEMENT_SPEC.md dari paket konsep lama; mekanik di spec itu (hook, wall jump, parry) tidak diadopsi, GDD tetap acuan

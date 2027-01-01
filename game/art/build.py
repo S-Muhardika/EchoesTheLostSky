@@ -14,39 +14,48 @@ def limb(x, y, a, b, l1, l2, col, w):
     d = f'M{x} {y}L{kx} {ky}L{ex} {ey}'
     line = lambda c, s: f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{s}" stroke-linecap="round" stroke-linejoin="round"/>'
     return line(INK, w+6) + line(col, w), (ex, ey)
-def wayfarer(bob=0, lean=0, legs=((.15,-.1),(-.15,-.1)), arms=((.35,.4),(-.3,.4)), scarf=0, squash=0):
+def wayfarer(bob=0, lean=0, legs=((.15,-.1),(-.15,-.1)), arms=((.35,.4),(-.3,.4)), cape=0, wave=0, squash=0, sword=.45):
     hy = 122 + bob + squash
-    g = ''
-    back_leg, _ = limb(92, hy, legs[1][0], legs[1][1], 27, 27, '#2c3f58', 13)
-    back_arm, _ = limb(90, hy-36, arms[1][0], arms[1][1], 20, 19, '#3d5672', 10)
-    g += back_arm + back_leg
-    g += path(f'M88 {hy-40}C60 {hy-44} 46 {hy-34+scarf} 22 {hy-30+scarf*2}C44 {hy-22+scarf} 62 {hy-28} 90 {hy-30}Z', '#f2c77b')
-    g += limb(100, hy, legs[0][0], legs[0][1], 27, 27, '#3a5272', 14)[0]
+    def boot(x, y): return path(f'M{x-6} {y-9}h11l9 7v5h-20z', '#1c2433', 2)
+    back_leg, f1 = limb(92, hy, *legs[1], 27, 27, '#2c3a50', 13)
+    front_leg, f2 = limb(100, hy, *legs[0], 27, 27, '#3a4a66', 14)
+    back_arm, _ = limb(90, hy-36, *arms[1], 20, 19, '#46566e', 10)
+    sy = hy-42
+    tip = sy + 22 + cape
+    g = path(f'M90 {sy}C68 {sy-4+wave} 50 {sy+8-wave+cape/2} 20 {tip+wave}L32 {tip+14-wave}L24 {tip+30+wave/2}C50 {sy+32+cape/2-wave} 70 {sy+26+wave} 94 {sy+20}Z', '#b3323f')
+    g += back_arm + back_leg + boot(*f1) + front_leg + boot(*f2)
     g += f'<g transform="rotate({lean} 96 {hy})">'
-    g += path(f'M82 {hy-44}Q96 {hy-52} 110 {hy-44}L116 {hy+8}L98 {hy+2}L74 {hy+12}Z', '#2f7f83')
-    g += path(f'M84 {hy-6}L112 {hy-6}', 'none', 6)
-    g += path(f'M78 {hy-62}Q76 {hy-90} 102 {hy-88}Q122 {hy-84} 118 {hy-60}Q112 {hy-42} 92 {hy-44}Z', '#24364b')
-    g += path(f'M96 {hy-74}Q116 {hy-76} 115 {hy-60}Q110 {hy-48} 98 {hy-50}Q92 {hy-60} 96 {hy-74}Z', '#f3d9c0', 2)
-    g += f'<ellipse cx="108" cy="{hy-63}" rx="2.5" ry="4" fill="{INK}"/></g>'
-    arm, (hx, hhy) = limb(100, hy-36, arms[0][0], arms[0][1], 20, 19, '#4a6a8a', 11)
-    g += path(f'M{hx-4} {hhy}L{hx-38} {hhy+26}L{hx-36} {hhy+31}L{hx+2} {hhy+8}Z', '#83e2d7') + arm
+    g += path(f'M82 {hy-44}Q96 {hy-52} 110 {hy-44}L115 {hy+6}L98 {hy+2}L78 {hy+10}Z', '#33475f')
+    g += path(f'M84 {hy-6}L112 {hy-6}', 'none', 6) + path(f'M86 {hy-46}q14-10 24 2l-4 10q-10-8-20-2z', '#aab8c6', 2)
+    g += path(f'M84 {hy-66}Q84 {hy-86} 102 {hy-85}Q117 {hy-82} 115 {hy-62}Q110 {hy-46} 96 {hy-48}Q85 {hy-52} 84 {hy-66}Z', '#f0d2b8', 2)
+    g += path(f'M114 {hy-72}L104 {hy-74}L106 {hy-66}L96 {hy-70}L92 {hy-54}L{74-wave} {hy-58+cape/4}L82 {hy-68}L{72-wave} {hy-78+cape/5}L86 {hy-80}L90 {hy-92}L100 {hy-87}L112 {hy-90}L110 {hy-84}L119 {hy-78}Z', '#1d2230', 2)
+    g += f'<ellipse cx="108" cy="{hy-62}" rx="2.3" ry="3.5" fill="{INK}"/></g>'
+    arm, (hx, ay) = limb(100, hy-36, *arms[0], 20, 19, '#536680', 11)
+    g += f'<g transform="rotate({-math.degrees(sword)} {hx} {ay})">' + path(f'M{hx-6} {ay-3}L{hx-52} {ay-4}L{hx-64} {ay}L{hx-52} {ay+4}L{hx-6} {ay+3}Z', '#cfe9ee', 2)
+    g += path(f'M{hx-12} {ay}L{hx-50} {ay}', 'none', 1.5) + path(f'M{hx-6} {ay-9}v18M{hx-4} {ay}h12', 'none', 4) + '</g>' + arm
     return g
 TAU = math.tau
+def run(i):
+    t = i/8*TAU
+    return wayfarer(bob=-5*abs(math.cos(t)), lean=13, cape=-14, wave=7*math.sin(t*2), sword=.15+.08*math.sin(t),
+        legs=[(.9*math.sin(u), -.2-1.2*max(0, math.cos(u))) for u in (t, t+math.pi)],
+        arms=((-.75*math.sin(t), 1.0), (.75*math.sin(t), 1.0)))
 frames = {
- 'idle': [wayfarer(bob=1.5*math.sin(i/6*TAU), scarf=4*math.sin(i/6*TAU)) for i in range(6)],
- 'run': [wayfarer(bob=-4*abs(math.cos(i/8*TAU)), lean=10, scarf=-8+5*math.sin(i/4*TAU),
-          legs=[(.8*math.sin(t), -.2-1.0*max(0, math.cos(t))) for t in (i/8*TAU, i/8*TAU+math.pi)],
-          arms=[(-.7*math.sin(i/8*TAU), .9), (.7*math.sin(i/8*TAU), .9)]) for i in range(8)],
- 'jump': [wayfarer(bob=-k*3, lean=6, legs=((.3+k*.2,-.5-k*.3),(-.2,-.3-k*.2)), arms=((.8+k*.4,.6),(-.9,.3)), scarf=8+k*4) for k in range(3)],
- 'fall': [wayfarer(bob=-6, legs=((.35,-.5),(-.35,-.2)), arms=((1.5,.3),(-1.5,-.3)), scarf=-20-k*6) for k in range(2)],
- 'land': [wayfarer(squash=s, lean=s/2, legs=((.3+s/22,-.6-s/11),(-.1-s/30,-.5-s/14)), arms=((.7,.5),(-.6,.5)), scarf=-6) for s in (16, 9, 3)],
+ 'idle': [wayfarer(bob=1.8*math.sin(i/6*TAU), wave=4*math.sin(i/6*TAU-1), cape=10) for i in range(6)],
+ 'run': [run(i) for i in range(8)],
+ 'jump': [wayfarer(squash=s, bob=b, lean=l, legs=g, arms=a, cape=c, wave=3) for s,b,l,g,a,c in (
+    (13,0,12,((.75,-1.35),(.1,-1.1)),((-.5,.9),(-.8,.5)),8), (0,-4,8,((.15,-.15),(-.35,-.1)),((1.3,.5),(-.9,.3)),20), (0,-7,6,((.7,-1.1),(-.25,-.5)),((1.5,.6),(-1.0,.3)),24))],
+ 'apex': [wayfarer(bob=-8, lean=2, legs=((.8,-1.4),(.2,-.9)), arms=((1.2,.6),(-1.2,-.3)), cape=c, wave=w, sword=.2) for c,w in ((2,4),(-4,-3))],
+ 'fall': [wayfarer(bob=-6, lean=7, legs=((.35,-.45),(-.3,-.15)), arms=((1.0,.5),(-1.7,-.2)), cape=-34, wave=6*math.sin(k*TAU/3), sword=.7) for k in range(3)],
+ 'land': [wayfarer(squash=s, lean=s/2, legs=((.3+s/22,-.6-s/11),(-.1-s/30,-.5-s/14)), arms=((.7,.5),(-.6,.5)), cape=c, sword=.1) for s,c in ((14,-20),(8,-2),(3,8))],
+ 'hard': [wayfarer(squash=s, lean=l, legs=((.3+s/20,-.6-s/10),(-.1-s/28,-.5-s/12)), arms=((a,.3),(-1.1,.2)), cape=c, sword=0) for s,l,a,c in ((24,22,.2,-26),(22,18,.3,-6),(12,9,.5,6),(4,3,.4,10))],
 }
 flat = [f for v in frames.values() for f in v]
 sheet = Image.new('RGBA', (192*6, 192*math.ceil(len(flat)/6)))
 for i, f in enumerate(flat):
     im = render(f, 192, 192)
     # kunci baseline kaki di y=176 untuk pose yang menapak
-    if not 14 <= i < 19: 
+    if not 15 <= i < 22: 
         tmp = Image.new('RGBA', (192, 192)); tmp.paste(im, (0, 176 - im.getbbox()[3])); im = tmp
     sheet.paste(im, (i % 6 * 192, i // 6 * 192))
 sheet.save(OUT/'player.png', optimize=True)

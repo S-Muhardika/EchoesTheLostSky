@@ -2,7 +2,7 @@
 ## Terintegrasi sebagai KANDIDAT v1 (belum disetujui sebagai final)
 | Aset | Kekurangan terhadap ASSET_BIBLE |
 |---|---|
-| Player idle 6, run 8, jump 3, fall 2, land 3 | Vektor flat, belum painterly; belum ada turnaround/reference sheet; belum diuji di HP |
+| Player idle 6, run 8, jump 3, apex 2, fall 3, land 3, land_hard 4 | Vektor flat, belum painterly; belum ada turnaround/reference sheet; belum diuji di HP |
 | Aeralis sky, far, mid, foreground | Bentuk datar tanpa detail lukisan; baru 1 landmark berulang; tanpa gerak lingkungan |
 | Platform ground, ledge | Satu modul; bridge/door/ladder/mekanisme belum ada |
 | Tombol kiri, kanan, lompat | Belum ada state ditekan |
