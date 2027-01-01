@@ -1,0 +1,6 @@
+- applicationId com.echoes.thelostsky; minSdk 26; compile/target 35 (cek ulang syarat Play saat rilis)
+- Scaling: 1280x720 FIT (letterbox di rasio selain 16:9)
+- Format ruang sementara: modul JS; pindah ke JSON/Tiled saat ruang kedua dibuat
+- AGP 8.7.2, Kotlin 2.1.20, Gradle 8.9, JDK 17 (tanpa wrapper; disiapkan oleh CI)
+- Proyek Android utama = root ACS (modul app/); folder android/ dihapus. Versi toolchain mengikuti ACS (AGP 8.13.0, Kotlin 2.1.0, Gradle 9.0.0, compile 36, target 34), menggantikan baris versi di atas
+- Aset: sumber SVG di game/art/build.py; sheet grid 192px + manifest.json (bukan atlas JSON) karena semua frame seukuran

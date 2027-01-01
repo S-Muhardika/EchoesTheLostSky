@@ -1,0 +1,2 @@
+{ "player": { "file": "player.png", "frame": 192, "anims": { "idle": [0,5,8,-1], "run": [6,13,14,-1], "jump": [14,16,12,0], "fall": [17,18,6,-1], "land": [19,21,18,0] } },
+  "images": ["sky","far","mid","fore","ground","ledge","btn_left","btn_right","btn_jump","dust"] }

@@ -1,0 +1,10 @@
+.gradle/
+build/
+app/build/
+local.properties
+*.jks
+*.keystore
+.acside/
+node_modules/
+__pycache__/
+app/src/main/assets/game/
